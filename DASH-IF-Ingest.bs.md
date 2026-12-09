@@ -121,7 +121,7 @@ The document is structured as follows: Section 3 presents the conventions and
 terminology used throughout this document. Section 4 presents the use cases and
 workflows related to media ingest and the two interfaces. Section 5 lists the
 common requirements for both interfaces. Sections 6 and 7 detail Interface-1 and
-Interface-2, respectively. Sections 8 provides example workflows and Section 9
+Interface-2, respectively. Section 8 provides example workflows and Section 9
 shows example implementations.
 
 # Conventions and Terminology # {#conventions}
@@ -501,7 +501,7 @@ The interfaces described in this document (clauses [[#interface-1]] and [[#inter
 
    <table class="def">
       <tr>
-         <th>Identifer</th>
+         <th>Identifier</th>
          <th>Reference</th>
          <th>Sections</th>
          <th>Comments</th>
@@ -617,7 +617,7 @@ The ingest source transmits media content to the receiving entity using HTTP
 POST or PUT. The receiving entity listens for content at the [=publishing_point_URL=]
 that is known by both the ingest source and receiving entity. The [=POST_URL=]
 may contain an extended path to identify the stream name, switching set or
-fragment may be added by the ingest source. It is assumed that the ingest source
+fragment, which may be added by the ingest source. It is assumed that the ingest source
 can retrieve these paths and use them.
 
 In Interface-1, the container format is based on CMAF, conforming to the track
@@ -683,9 +683,9 @@ conformance to a specific CMAF media profile is REQUIRED.
        receiving entity. 
    16. The MPEG-DASH manifest shall use SegmentTemplate in each AdaptationSet 
        (or in each contained Representation). 
-         -  a. The SegmentTemplate@initiatization in the MPEG-DASH manifest 
+         -  a. The SegmentTemplate@initialization in the MPEG-DASH manifest 
             shall contain the single substring $RepresentationID$ and the
-            SegmentTempate@media shall contain the single substring $RepresentationID$ and
+            SegmentTemplate@media shall contain the single substring $RepresentationID$ and
             the substring $Number$ or $Time$ (not both). For best interoperability, a separator 
             character should be between representation substrings that is not an integer, 
             this is especially important in case the $RepresentationID$ substitution 
@@ -713,8 +713,8 @@ conformance to a specific CMAF media profile is REQUIRED.
            the SegmentTemplate@media from the MPEG-DASH manifest.
        -   c.  The EXT-X-MAP URI attribute in media playlists shall follow a naming structure 
            that can be derived using a SegmentTemplate@initialization from the MPEG-DASH manifest. 
-       -   d.  A receiver may ignore EXT-X-DATE-RANGE tags in the manifest, 
-           timed metadata shall be caried as described in the section on timed metadata
+       -   d.  A receiver may ignore EXT-X-DATERANGE tags in the manifest, 
+           timed metadata shall be carried as described in the section on timed metadata
            [[#interface-1-timed-metadata]].
        -   e.  A receiver may ignore updated HTTP Live Streaming manifests.
 
@@ -786,7 +786,7 @@ imposed to the formatting of CMAF media tracks.
    3. The [=CMAF fragment=] durations SHOULD be between approximately one and
       six seconds.
    4. Media tracks SHOULD use a timescale for video streams based on the
-      framerate and 44.1 KHz or 48 KHz for audio streams or any another
+      framerate and 44.1 KHz or 48 KHz for audio streams or any other
       timescale that enables integer increments of the decode times of fragments
       signaled in the "tfdt" box based on this scale. If necessary, integer
       multiples of these timescales could be used.
@@ -805,7 +805,7 @@ imposed to the formatting of CMAF media tracks.
       parameters do not change dynamically during the live session in the media
       track.
    9. However, video tracks SHOULD use profiles like avc3 or hev1 that signal
-      the parameter sets (PPS, SPS, VPS) in in the media samples. This allows
+      the parameter sets (PPS, SPS, VPS) in the media samples. This allows
       inband signaling of parameter changes. This is because in live content,
       codec configuration may change slightly over time.
    10. In case the language of a track changes, a new CMAF header with updated
@@ -988,7 +988,7 @@ stored as a metadata sample in a metadata track. The presented approach enables
 ingest of timed metadata from different sources, because data is not interleaved
 with the media.
   
-By using CMAF timed metadata tack, the same track and presentation formatting
+By using CMAF timed metadata track, the same track and presentation formatting
 are applied for metadata as for other tracks ingested, and the metadata is part
 of the [=CMAF presentation=].
 
@@ -1103,7 +1103,7 @@ information and others:
       specified in the MediaHeaderBox ("mdhd") of the timed metadata track.
 
       5d. The sample SHOULD contain all DASHEventMessageBox'es that are active
-      in during the presentation time of the sample.  
+      during the presentation time of the sample.  
 
       5e. A single metadata sample MAY contain multiple DASHEventMessageBox'es.
       This happens if multiple DASHEventMessageBox'es have the same presentation
@@ -1143,7 +1143,7 @@ information and others:
       support for this feature by repeating the event message instance boxes 
       in subsequent samples.
    8. A change in the set of active events shall trigger a sample boundary in 
-      the timed medata track.
+      the timed metadata track.
 
    9. In case the timed metadata track is also signaled in the manifest, the
       @codecs string should be set to the 4cc code of the sample entry, e.g.,
@@ -1179,7 +1179,7 @@ respective splice points are as follows.
 
    4. In case a separate SCTE-35 command is used with out_of_network_indicator=0, 
       the actual duration of the break SHALL match the announced break duration in the
-      SCTE-35 command iwth out_of_network_indicator=1 in the earlier SCTE-35 
+      SCTE-35 command with out_of_network_indicator=1 in the earlier SCTE-35 
       splice_insert command.
 
    5. In case segmentation descriptors are used and multiple descriptors are
@@ -1224,12 +1224,12 @@ When the [=ingest source=] fails:
       streaming session.
    2. The new instance MUST use the same URL's for HTTP requests as the
       failed instance for segments.
-   3. The new instance's POST request MUST include the same [=CMAF header=] or
-      CMAF header as the failed instance.
+   3. The new instance's POST request MUST include the same [=CMAF header=]
+      as the failed instance.
    4. The new instance MUST be properly synced with all other running ingest
       sources for the same live presentation to generate synced audio/video
       samples with aligned fragment boundaries in the track. This implies that
-      timestamps in the "tfdt" [=baseMediaDecodeTime=] box match.
+      [=baseMediaDecodeTime=] timestamps in the "tfdt" box match.
    5. The new stream MUST be semantically equivalent with the previous stream,
       and interchangeable at the header and media fragment levels.
    6. The new instance SHOULD try to minimize data loss. The
@@ -1249,7 +1249,7 @@ When the [=ingest source=] fails:
 In the case of more than one redundant ingest sources, synchronization between
 them can be achieved as follows. A fixed segment duration is chosen such as
 based on the fixed GoP duration, e.g., two seconds that is used by all ingest
-sources and CMF tracks. 
+sources and CMAF tracks. 
 So the CMAF segment duration is fixed for all CMAF tracks (not only the video
 tracks). The CMAF tracks use a fixed anchor T as a timeline origin, this
 should be 1-1-1970 (Unix epoch) or another well-known defined time anchor. The
@@ -1267,7 +1267,7 @@ produce segments with identical durations, per frame timestamps and enclosing fr
 By this conversion to a common timeline based on a common anchor (in this case the
 Unix epoch) and fixed segment durations, ingest sources can join and leave the
 synchronized operation, enabling both synchronization and redundancy. Each 
-time a source join it can compute based on the anchor, fixed segment duration
+time a source joins, it can compute based on the anchor, fixed segment duration
 and current Time a suitable value for K and the CMAF base media decode times.
 
 In this setup, a first ingest source can be seamlessly replaced by a redundant
@@ -1280,7 +1280,7 @@ The interface described in this clause is identified with the following identifi
 
    <table class="def">
       <tr>
-         <th>Identifer</th>
+         <th>Identifier</th>
          <th>Reference</th>
          <th>Sections</th>
          <th>Comments</th>
@@ -1313,7 +1313,7 @@ leaving the industry to self-specify key decisions such as how to secure and
 authenticate ingest sources, who is responsible for managing the content life
 cycle, the order of operations, failover features, robustness methods, etc. In
 most cases, a working solution can be had using a readily available web server
-such as Nginx or Varnish and the standard compliment of HTTP methods. In many
+such as Nginx or Varnish and the standard complement of HTTP methods. In many
 cases, Interface-2 simply documents what is considered an industry best practice
 while attempting to provide guidance to areas less commonly considered.
 
@@ -1369,7 +1369,7 @@ formatting will be similar as defined in Interface-1.
       way it is possible to retrieve this numeric suffix via a regular
       expression. 
       
-NOTE: Using DASH SegmentTemplate with @media and @intitialization and a single period 
+NOTE: Using DASH SegmentTemplate with @media and @initialization and a single period 
       can achieve this.
    
    6. The ingest source MUST identify media objects containing initialization
@@ -1377,7 +1377,7 @@ NOTE: Using DASH SegmentTemplate with @media and @intitialization and a single p
    7. The ingest source MUST include a file extension and a MIME type for all
       media objects. Table 6 outlines the formats that manifest and media
       objects are expected to follow based on their file extension. Segments may
-      be formatted as MPEG4 (.mp4, .m4v, m4a), [[!MPEGCMAF]] (.cmfv, .cmfa,
+      be formatted as MPEG4 (.mp4, .m4v, .m4a), [[!MPEGCMAF]] (.cmfv, .cmfa,
       .cmfm, .cmft) or [[!MPEG2TS]] .ts (HLS only). Manifests may be formatted
       as DASH (.mpd) or HLS (.m3u8).
 
@@ -1549,7 +1549,7 @@ The interface described in this clause is identified with the following identifi
 
    <table class="def">
       <tr>
-         <th>Identifer</th>
+         <th>Identifier</th>
          <th>Reference</th>
          <th>Sections</th>
          <th>Comments</th>
@@ -1913,7 +1913,7 @@ Technical updates completed:
    16. Added an informative section with example implementations (issue #147)
    17. Added additional requirements on the formatting of DASH MPD for CMAF ingest (issue #125 )
    18. Added additional requirements on the formatting of HTTP Live Streaming playlist (issue #148)
-   19. Deprecated streams keyword in favor of manifest + SEgmentTEmplate signals (issue #125)
+   19. Deprecated streams keyword in favor of manifest + SegmentTemplate signals (issue #125)
 
 Editorial updates completed:
 
