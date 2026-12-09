@@ -1774,17 +1774,15 @@ PORT="${2}"
 FF="${3}"
 
 # Set your tls files here 
-#TLS_KEY="/home/borgmann/dash/certs/ingest_client_thilo.key"
-#TLS_CRT="/home/borgmann/dash/certs/ingest_client_thilo.crt"
-#TLS_CA="/home/borgmann/dash/certs/ca.crt"
-#TS_OUT="/home/borgmann/dash/ts"
+#TLS_KEY="/path/to/certs/ingest_client.key"
+#TLS_CRT="/path/to/certs/ingest_client.crt"
+#TLS_CA="/path/to/certs/ca.crt"
 
 # Linux camera input may be used as input
 INPUT="/dev/video0"
 INPUT_FPS="10"
 ID=live
 ACODEC=aac
-VCODEC=h264_vaapi
 VCODEC=libx264
 COLOR=bt709
 TARGET_LATENCY="3.5"
