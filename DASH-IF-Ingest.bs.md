@@ -817,12 +817,11 @@ imposed to the formatting of CMAF media tracks.
        [[!MPEGDASH]]. In case this signaling does not occur, the processing
        entity can define the role for the track independently.
    12. Track labels SHOULD be signaled in the ingest by using a "labl" box in
-       UserDataBox ("udta"). Labels provide the ability to annotate data
-       structures in an [[!ISOBMFF]] file to provide a description of the context
-       of the entity to which the label is assigned. Such labels may, for
-       example, be used by playback clients to provide a selection choice to
-       the user. Multiple "labl" boxes MAY be present on a single track to
-       annotate the entity to a multilingual audience. In case no "labl" box
+       UserDataBox ("udta") as defined in [[!ISOBMFF]]. A label is text,
+       meant to be read by people, that says what the track is. A player
+       may, for example, show it when the user chooses between tracks. A track
+       MAY carry more than one "labl" box, for example one for each language
+       in which the label is offered. In case no "labl" box
        is signaled, the receiving entity MAY derive a label from other
        available track metadata, or the output label field remains unset.
 
