@@ -233,7 +233,7 @@ The following terminology is used in the rest of this document:
    unique for each switching set in a live stream session.
 
    <dfn dfn>**TCP**</dfn>: Transmission Control Protocol (TCP) as specified in  
-   [[!RFC793]].
+   [[!RFC9293]].
 
    <dfn dfn>**baseMediaDecodeTime**</dfn>: Decode time of the first sample in a movie fragment as
    signaled in the "[=tfdt=]" box.
@@ -609,7 +609,7 @@ sending the *lmsg* brand letting the [=receiving entity=] know that the POST
 command has been concluded.
 
    Figure 8: CMAF Ingest flow.
-   <figure> <img src="Images/Ingest-Flow.png"></figure>
+   <figure> <img src="Diagrams/Ingest-Flow.png"></figure>
 
 ## General Protocol, Manifest and Track Format Requirements ## {#interface-1-requirements}
 
@@ -1568,7 +1568,7 @@ The above identifier may be used by an entity to signal the support of the inter
 
 In this section, we provide some example deployments for live streaming.
   
-## Example 1: CMAF Ingest and a Just-in-Time Packager ## {##example-1}
+## Example 1: CMAF Ingest and a Just-in-Time Packager ## {#example-1}
 
 Figure 10 shows an example where a separate packager and origin server are used.
 
@@ -1702,7 +1702,7 @@ by steps defined outside of this specification. Information on how to retrieve
 this information will typically be signaled in the manifest prepared by the
 packager.
 
-## Example 2: Low-Latency DASH, and Combination of Interface-1 and Interface-2 ## {##example-2}
+## Example 2: Low-Latency DASH, and Combination of Interface-1 and Interface-2 ## {#example-2}
 
 A second example is given in Figure 11. It constitutes the reference workflow
 for live chunked CMAF developed by DASH-IF and DVB. In this workflow, a
@@ -1737,7 +1737,7 @@ Ingest specification.
   
 # Implementations (Informative) # {#implementations}
 
-## Implementation 1: FFmpeg Support for Interface-1 and Interface-2  ## {##implementation1}
+## Implementation 1: FFmpeg Support for Interface-1 and Interface-2  ## {#implementation1}
 
 Ingest of a single (or multiple) tracks can be achieved in FFmpeg with the MP4
 and CMAF muxer. This example shows the ingest of a single SMPTE header bar video
@@ -1840,7 +1840,7 @@ ${PROTO}://${SERVER}:${PORT}/${ID}/${ID}.mpd
 
 </code> </pre>
 
-## Implementation 2: Ingesting CMAF Track Files Based on fmp4 Tools ## {##implementation2}
+## Implementation 2: Ingesting CMAF Track Files Based on fmp4 Tools ## {#implementation2}
 
 Another example of ingesting CMAF track files is provided by [=fmp4tools=] as
 described in [=LiveCMAF=]. In this case, stored track files are used. The tool
