@@ -1,5 +1,6 @@
 @echo off
-set IMG=dashif/specs-builder:latest
+rem Builder image, pinned by digest (see build.sh and README.md)
+set IMG=dashif/specs-builder@sha256:22b35126c1261ade860913d1d035bce0a50f3884a45f32a6803c90129cb50f57
 
 rem Check if OPTS is defined, if not, set default value
 if "%OPTS%"=="" (
