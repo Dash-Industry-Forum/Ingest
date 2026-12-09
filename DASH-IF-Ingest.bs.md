@@ -1754,7 +1754,7 @@ PROTO=http
 
 "${FF}" -nostats -f lavfi -i smptehdbars=size=1280x720:rate=25 -fflags genpts \
 -write_prft pts -movflags empty_moov+separate_moof+default_base_moof+cmaf \
--f mp4 "${PROTO}://${SERVER}:${PORT}/${ID}//Streams(video-1280x720-700k.cmfv)"
+-f mp4 "${PROTO}://${SERVER}:${PORT}/${ID}/Streams(video-1280x720-700k.cmfv)"
 </code></pre>
 
 A more extensive example with epoch locking (dual-encoder synchronization) is
