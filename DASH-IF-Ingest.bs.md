@@ -1825,7 +1825,7 @@ ${FF} \
 -use_timeline 1 \
 -media_seg_name "chunk-stream\$RepresentationID\$-\$Time\$.\$ext\$" \
 -mpd_profile dvb_dash \
--utc_timing_url "http://time.akamai.com" \
+-utc_timing_url "https://time.akamai.com/?iso" \
 -format_options "movflags=cmaf" \
 -frag_type duration \
 -adaptation_sets "id=0,seg_duration=7.68,frag_duration=1.92,streams=0,1 id=1,seg_duration=1,frag_type=none,streams=2" \
