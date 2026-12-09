@@ -1748,13 +1748,13 @@ track with FFmpeg.
 # Publishing point url is ${PROTO}://${SERVER}:${PORT}/${ID}/ with default ID=live
 SERVER="${1}"
 PORT="${2}"
-FF="${3}"
+FF="${3:-ffmpeg}"
 ID=live 
 PROTO=http
 
-ffmpeg -nostats -i smptehdbars=size=1280x720:rate=25 -fflags genpts 
--write_prft pts -movflags empty_moov+separate_moof+default_base_moof+cmaf 
--f mp4 {PROTO}://${SERVER}:${PORT}/${ID}//Streams(video-1280x720-700k.cmfv)
+"${FF}" -nostats -f lavfi -i smptehdbars=size=1280x720:rate=25 -fflags genpts \
+-write_prft pts -movflags empty_moov+separate_moof+default_base_moof+cmaf \
+-f mp4 "${PROTO}://${SERVER}:${PORT}/${ID}/Streams(video-1280x720-700k.cmfv)"
 </code></pre>
 
 A more extensive example with epoch locking (dual-encoder synchronization) is
@@ -1774,17 +1774,15 @@ PORT="${2}"
 FF="${3}"
 
 # Set your tls files here 
-#TLS_KEY="/home/borgmann/dash/certs/ingest_client_thilo.key"
-#TLS_CRT="/home/borgmann/dash/certs/ingest_client_thilo.crt"
-#TLS_CA="/home/borgmann/dash/certs/ca.crt"
-#TS_OUT="/home/borgmann/dash/ts"
+#TLS_KEY="/path/to/certs/ingest_client.key"
+#TLS_CRT="/path/to/certs/ingest_client.crt"
+#TLS_CA="/path/to/certs/ca.crt"
 
 # Linux camera input may be used as input
 INPUT="/dev/video0"
 INPUT_FPS="10"
 ID=live
 ACODEC=aac
-VCODEC=h264_vaapi
 VCODEC=libx264
 COLOR=bt709
 TARGET_LATENCY="3.5"
@@ -1825,7 +1823,7 @@ ${FF} \
 -use_timeline 1 \
 -media_seg_name "chunk-stream\$RepresentationID\$-\$Time\$.\$ext\$" \
 -mpd_profile dvb_dash \
--utc_timing_url "http://time.akamai.com" \
+-utc_timing_url "https://time.akamai.com/?iso" \
 -format_options "movflags=cmaf" \
 -frag_type duration \
 -adaptation_sets "id=0,seg_duration=7.68,frag_duration=1.92,streams=0,1 id=1,seg_duration=1,frag_type=none,streams=2" \
