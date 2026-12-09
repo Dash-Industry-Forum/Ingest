@@ -980,7 +980,7 @@ is different from regular audio/video information because of its sparse nature.
 In this case, the signaling data usually does not happen continuously and the
 intervals may be hard to predict. Other examples of timed metadata are ID3 tags
 [[!ID3v2]], SCTE-35 markers [[!SCTE35]] and DASHEventMessageBox'es defined in
-Section 5.9.8.3 of [[!MPEGDASH]].
+clause 5.10.3.3 of [[!MPEGDASH]].
 
 Table 4 provides some example urn schemes to be signaled. Table 5 illustrates an
 example of a SCTE-35 marker stored in a DASHEventMessageBox that is in turn
@@ -1078,15 +1078,15 @@ information and others:
       URIMetaSampleEntry. For example, WebVTT tracks define a VTTEmptyCueBox in
       [[!MPEG4-30]] clause 6.6. This cue is to be carried in samples in which no
       active cue occurs. Other schemes could define empty fillers amongst
-      similar lines, such as the EventMessageEmptyBox (emeb) in ISO/IEC 23001-18.
+      similar lines, such as the EventMessageEmptyBox (emeb) in [[!ISO23001-18]].
    4. CMAF track files do not support overlapping, multiple concurrently active
       or zero duration samples. In case metadata or events are concurrent,
       overlapping or of zero duration, such semantics MUST be defined by the
       scheme signaled in the URIMetaSampleEntry. The timed metadata track MUST
       still conform to [[!MPEGCMAF]] clause 7.3.
    5. CMAF timed metadata tracks MAY carry DASH Events as defined in
-      [[!MPEGDASH]] clause 5.9.8.3 in the metadata samples. The best way to
-      create such a track is based on ISO/IEC 23001-18. Some
+      [[!MPEGDASH]] clause 5.10.3.3 in the metadata samples. The best way to
+      create such a track is based on [[!ISO23001-18]]. Some
       older implementations may use DASHEventMessageBox'es as defined in
       ISO/IEC 23009-1. Using DASHEventMessageBox'es directly in samples may be
       implemented as follows:
@@ -1123,7 +1123,7 @@ information and others:
 
       5h. It may be necessary to add filler samples to avoid gaps in the CMAF
       track timeline. This may be done using EventMessageEmptyBox (8 bytes) with
-      4cc code of "emeb" defined in ISO/IEC 23001-18.
+      4cc code of "emeb" defined in [[!ISO23001-18]].
 
       5i. If ID3 tags are carried, the DASHEventMessageBox MUST be formatted as
       defined in [[=aomid3=]].
@@ -1139,7 +1139,7 @@ information and others:
       timed metadata schemes should support schemes for re-signaling all active
       timed metadata in each sample. This way, constant duration segments
       (e.g., two-second segments) can still be used and metadata that is still
-      active can be repeated in later segments. ISO/IEC 23001-18 has explicit 
+      active can be repeated in later segments. [[!ISO23001-18]] has explicit 
       support for this feature by repeating the event message instance boxes 
       in subsequent samples.
    8. A change in the set of active events shall trigger a sample boundary in 
@@ -1147,7 +1147,7 @@ information and others:
 
    9. In case the timed metadata track is also signaled in the manifest, the
       @codecs string should be set to the 4cc code of the sample entry, e.g.,
-      "urim" for URIMetaSampleEntry or "evte" for ISO/IEC 23001-18. 
+      "urim" for URIMetaSampleEntry or "evte" for [[!ISO23001-18]]. 
       The contentType field should be set to "meta" and mimeType field to "application/mp4".
       Additional supplemental or Essential property descriptors may 
       be used to further describe the content of the metadata track in the manifest.
